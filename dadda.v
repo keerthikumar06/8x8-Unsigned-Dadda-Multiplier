@@ -9,4 +9,7 @@ module fullAdder(input wire x, input wire y, input wire cin, output wire cout, o
     wire a,b,d;
     xor (a,x,y);
     xor (s,a,cin);
-    
+    and (b,x,y);
+    and (d,a,cin);
+    or (c,x,y);
+endmodule
