@@ -6,3 +6,7 @@ module halfAdder(input wire x, input wire y, output wire cout, output wire sum);
 endmodule
 
 module fullAdder(input wire x, input wire y, input wire cin, output wire cout, output wire sum);
+    wire a,b,d;
+    xor (a,x,y);
+    xor (s,a,cin);
+    
