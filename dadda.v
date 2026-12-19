@@ -54,12 +54,16 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
 
     //Column 5:
 
+    and (P41, a[4], b[1]);
+    and (P32, a[3], b[2]);
     and (P23, a[2], b[3]);
     and (P14, a[1], b[4]);
     and (P05, a[0], b[5]);
 
     //Column 6:
 
+    and (P42, a[4], b[2]);
+    and (P33, a[3], b[3]);
     and (P24, a[2], b[4]);
     and (P15, a[1], b[5]);
     and (P06, a[0], b[6]);
@@ -77,24 +81,23 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     //Column 8:
     and (P17, a[1], b[7]);
     and (P26, a[2], b[6]);
-
-    and (P27, a[2], b[7]);
-
-    
-    
-    and (P32, a[3], b[2]);
-    and (P33, a[3], b[3]);
-
     and (P35, a[3], b[5]);
+    and (P44, a[4], b[4]);
+
+    //Column 9:
+    and (P27, a[2], b[7]);
     and (P36, a[3], b[6]);
+    and (P45, a[4], b[5]);
+
+    Column 10:
     and (P37, a[3], b[7]);
+    and (P46, a[4], b[6]);
 
     
-    and (P41, a[4], b[1]);
-    and (P42, a[4], b[2]);
-    and (P44, a[4], b[4]);
-    and (P45, a[4], b[5]);
-    and (P46, a[4], b[6]);
+    
+    
+    
+    
     and (P47, a[4], b[7]);
 
     and (P50, a[5], b[0]);
