@@ -11,3 +11,9 @@ module dadda_mac(
     output reg done   //high for 1 cycle when acc_result is updated
 );
 
+//state encoding 
+localparam [1:0]
+    IDLE = 2'd0;
+    LOAD = 2'd1;
+    COMPUTE = 2'd2;
+    DONE = 2'd3;
