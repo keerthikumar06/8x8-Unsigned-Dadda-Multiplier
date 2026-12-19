@@ -1,1 +1,13 @@
 `timescale 1ns/1ps
+
+module dadda_mac(
+    input wire clk,
+    input wire reset, //synchronous active high reset
+    input wire start, //pulse high to run a=ab + acc_result
+    input wire clear, //pulse high in idle to zero accumulator
+    input wire[7:0] a,
+    input wire[7:0] b,
+    output reg[23:0] acc_result, //24 bit accumulated result
+    output reg done   //high for 1 cycle when acc_result is updated
+);
+
