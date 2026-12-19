@@ -2,9 +2,10 @@
 
 module tb_dadda;
 
-    reg[7:0]   a;
-    reg[7:0]   b;
+    reg[7:0] a;
+    reg[7:0] b;
     wire[15:0] prod;
+    reg[15:0] expected;
     
     dadda dut(
         .a(a),
@@ -12,6 +13,7 @@ module tb_dadda;
         .prod(prod)
     );
 
+    initial begin
 
 //very basic correctness with non trivial operands: 0x07 and 0x15
 
