@@ -172,4 +172,4 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
 
 
     half_adder h1 (.x(p60), .y(p51), .sum(h1s), .carry(h1c));
-    full_adder f1 (.x(p70)) 
+    full_adder f1 (.x(p70), .y(p61), .cin(p52), .s(f1s), .cout(f1c)); 
