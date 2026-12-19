@@ -89,6 +89,11 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
 
     and (P70, a[7], b[0]);
     and (P71, a[7], b[1]);
-   
+    and (P72, a[7], b[2]);
+    and (P73, a[7], b[3]);
+    and (P74, a[7], b[4]);
+    and (P75, a[7], b[5]);
+    and (P76, a[7], b[6]);
+    and (P77, a[7], b[7]);
     
     
