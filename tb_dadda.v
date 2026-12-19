@@ -1,3 +1,18 @@
+`timescale 1ns/1ps
+
+module tb_dadda;
+
+    reg[7:0]   a;
+    reg[7:0]   b;
+    wire[15:0] prod;
+    
+    dadda dut(
+        .a(a),
+        .b(b),
+        .prod(prod)
+    );
+
+
 //very basic correctness with non trivial operands: 0x07 and 0x15
 
 //mid-range values should stress reduction tree w multiple internal carries: 0x4B and 0x9D
