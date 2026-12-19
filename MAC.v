@@ -26,3 +26,9 @@ reg[7:0] a_reg, b_reg;
 //multiplier output wire
 wire[15:0] multiplier_out;
 
+//instantiate dadda
+dadda u_dadda(
+    .a(a_reg),
+    .b(b_reg),
+    .prod(multiplier_out)
+)

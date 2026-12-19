@@ -14,7 +14,7 @@ module full_adder(input wire x, input wire y, input wire cin, output wire cout, 
     or (cout,carry1,carry2);
 endmodule //FA turns 3 bits into 1 bit in the same column and one bit in the left next column
 
-module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] product);
+module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] prod);
     wire p00, p01, p02, p03, p04, p05, p06, p07,
          p10, p11, p12, p13, p14, p15, p16, p17,
          p20, p21, p22, p23, p24, p25, p26, p27,
