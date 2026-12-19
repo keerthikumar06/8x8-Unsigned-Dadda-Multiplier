@@ -53,6 +53,12 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
 
     and (P30, a[3], b[0]);
     and (P31, a[3], b[1]);
+    and (P32, a[3], b[2]);
+    and (P33, a[3], b[3]);
+    and (P34, a[3], b[4]);
+    and (P35, a[3], b[5]);
+    and (P36, a[3], b[6]);
+    and (P37, a[3], b[7]);
 
     and (P40, a[4], b[0]);
     and (P41, a[4], b[1]);
