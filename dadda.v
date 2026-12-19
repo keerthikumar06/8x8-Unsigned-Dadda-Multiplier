@@ -166,3 +166,7 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     wire f33s, f33c;
     wire f34s, f34c;
     wire f35s, f35c;
+    
+    //initialize carry in wires
+    wire c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14;
+
