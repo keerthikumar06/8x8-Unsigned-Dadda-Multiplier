@@ -220,3 +220,27 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     full_adder f33 (.x(f23s), .y(f22c), .cin(p47), .sum(f33s), .cout(f33c)); 
     full_adder f34 (.x(f24s), .y(f23c), .cin(f15c), .sum(f34s), .cout(f34c)); 
     full_adder f35 (.x(f24c), .y(p76), .cin(p67), .sum(f35s), .cout(f35c)); 
+
+    assign prod[0] = p00;
+
+    //final result
+    half_adder h8 (.x(p10), .y(p01), .sum(prod[1]), .carry(c1));
+    full_adder f36 (.x(h7s), .y(p02), .cin(c1), .sum(prod[2]), .cout(c2)); 
+    full_adder f37 (.x(f25s), .y(h7c), .cin(c2), .sum(prod[3]), .cout(c3));
+    full_adder f38 (.x(f26s), .y(f25c), .cin(c3), .sum(prod[4]), .cout(c4)); 
+    full_adder f39 (.x(f27s), .y(f26c), .cin(c4), .sum(prod[5]), .cout(c5)); 
+    full_adder f40 (.x(f28s), .y(f27c), .cin(c5), .sum(prod[6]), .cout(c6)); 
+    full_adder f41 (.x(f29s), .y(f28c), .cin(c6), .sum(prod[7]), .cout(c7)); 
+    full_adder f42 (.x(f30s), .y(f29c), .cin(c7), .sum(prod[8]), .cout(c8));
+    full_adder f43 (.x(f31s), .y(f30c), .cin(c8), .sum(prod[9]), .cout(c9)); 
+    full_adder f44 (.x(f32s), .y(f31c), .cin(c9), .sum(prod[10]), .cout(c10)); 
+    full_adder f45 (.x(f33s), .y(f32c), .cin(c10), .sum(prod[11]), .cout(c11)); 
+    full_adder f46 (.x(f34s), .y(f33c), .cin(c11), .sum(prod[12]), .cout(c12)); 
+    full_adder f47 (.x(f35s), .y(f34c), .cin(c12), .sum(prod[13]), .cout(c13));
+    full_adder f48 (.x(p77), .y(f35c), .cin(c13), .sum(prod[14]), .cout(c14)); 
+    
+    assign prod[15] = c14;
+
+endmodule
+
+
