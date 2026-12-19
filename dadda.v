@@ -131,3 +131,38 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     wire h7s, h7c;
 
     //intialize wires for 8 full adders
+    wire f1s, f1c;
+    wire f2s, f2c;
+    wire f3s, f3c;
+    wire f4s, f4c;
+    wire f5s, f5c;
+    wire f6s, f6c;
+    wire f7s, f7c;
+    wire f8s, f8c;
+    wire f9s, f9c;
+    wire f10s, f10c;
+    wire f11s, f11c;
+    wire f12s, f12c;
+    wire f13s, f13c;
+    wire f14s, f14c;
+    wire f15s, f15c;
+    wire f16s, f16c;
+    wire f17s, f17c;
+    wire f18s, f18c;
+    wire f19s, f19c;
+    wire f20s, f20c;
+    wire f21s, f21c;
+    wire f22s, f22c;
+    wire f23s, f23c;
+    wire f24s, f24c;
+    wire f25s, f25c;
+    wire f26s, f26c;
+    wire f27s, f27c;
+    wire f28s, f28c;
+    wire f29s, f29c;
+    wire f30s, f30c;
+    wire f31s, f31c;
+    wire f32s, f32c;
+    wire f33s, f33c;
+    wire f34s, f34c;
+    wire f35s, f35c;
