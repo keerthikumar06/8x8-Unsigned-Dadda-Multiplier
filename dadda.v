@@ -206,3 +206,17 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     full_adder f22 (.x(f14s), .y(f13s), .cin(f11c), .sum(f22s), .cout(f22c));
     full_adder f23 (.x(f15s), .y(f13c), .cin(f14c), .sum(f23s), .cout(f23c)); 
     full_adder f24 (.x(p75), .y(p66), .cin(p57), .sum(f24s), .cout(f24c)); 
+
+    //squashes height from 3 to 2
+    half_adder h7 (.x(p20), .y(p11), .sum(h7s), .carry(h7c));
+    full_adder f25 (.x(h6s), .y(p12), .cin(p03), .sum(f25s), .cout(f25c)); 
+    full_adder f26 (.x(f16s), .y(h4s), .cin(h6c), .sum(f26s), .cout(f26c)); 
+    full_adder f27 (.x(f17s), .y(f16c), .cin(h4c), .sum(f27s), .cout(f27c));
+    full_adder f28 (.x(f18s), .y(f17c), .cin(h5c), .sum(f28s), .cout(f28c)); 
+    full_adder f29 (.x(f19s), .y(f6c), .cin(f18c), .sum(f29s), .cout(f29c)); 
+    full_adder f30 (.x(f20s), .y(f19c), .cin(f8c), .sum(f30s), .cout(f30c)); 
+    full_adder f31 (.x(f21s), .y(f10c), .cin(f20c), .sum(f31s), .cout(f31c)); 
+    full_adder f32 (.x(f22s), .y(f12c), .cin(f21c), .sum(f32s), .cout(f32c));
+    full_adder f33 (.x(f23s), .y(f22c), .cin(p47), .sum(f33s), .cout(f33c)); 
+    full_adder f34 (.x(f24s), .y(f23c), .cin(f15c), .sum(f34s), .cout(f34c)); 
+    full_adder f35 (.x(f24c), .y(p76), .cin(p67), .sum(f35s), .cout(f35c)); 
