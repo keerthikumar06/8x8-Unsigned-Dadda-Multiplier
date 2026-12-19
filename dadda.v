@@ -120,11 +120,14 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
 
     //Column 14:
     and (P77, a[7], b[7]);
-    
-    wire H1S, H1C;
-    wire H2S, H2C;
-    wire H3S, H3C;
-    wire H4S, H4C;
-    wire H5S, H5C;
-    wire H6S, H6C;
-    wire H7S, H7C;
+
+    //initialize wires for 8 half adders
+    wire h1s, h1c;
+    wire h2s, h2c;
+    wire h3s, h3c;
+    wire h4s, h4c;
+    wire h5s, h5c;
+    wire h6s, h6c;
+    wire h7s, h7c;
+
+    //intialize wires for 8 full adders
