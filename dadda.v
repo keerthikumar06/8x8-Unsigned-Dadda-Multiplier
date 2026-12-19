@@ -170,6 +170,11 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     //initialize carry in wires
     wire c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14;
 
-
+    //squashes max height from 8 to 6
+    //cols 6,7,8 have more than 6 bits
     half_adder h1 (.x(p60), .y(p51), .sum(h1s), .carry(h1c));
-    full_adder f1 (.x(p70), .y(p61), .cin(p52), .s(f1s), .cout(f1c)); 
+    full_adder f1 (.x(p70), .y(p61), .cin(p52), .sum(f1s), .cout(f1c));
+    half_adder h2 (.x(p43), .y(p34), .sum(h2s), .carry(h2c));
+    full_adder f2 (.x(p71), .y(p62), .cin(p53), .sum(f2s), .cout(f2c)); 
+    half_adder h3 (.x(p44), .y(p35), .sum(h3s), .carry(h3c));
+    full_adder f3 (.x(p72), .y(p63), .cin(p54), .sum(f3s), .cout(f3c));  
