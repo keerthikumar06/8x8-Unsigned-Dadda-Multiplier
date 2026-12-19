@@ -1,17 +1,70 @@
 `timescale 1ns/1ps
 
-module halfAdder(input wire x, input wire y, output wire cout, output wire sum);
+module half_adder(input wire x, input wire y, output wire cout, output wire sum);
     xor(sum,x,y);
     and(cout,x,y);
 endmodule
 
-module fullAdder(input wire x, input wire y, input wire cin, output wire cout, output wire sum);
-    wire a,b,d;
-    xor (a,x,y);
-    xor (s,a,cin);
-    and (b,x,y);
-    and (d,a,cin);
-    or (c,x,y);
+module full_adder(input wire x, input wire y, input wire cin, output wire cout, output wire sum);
+    wire sum1,carry1,carry2;
+    xor (sum1,x,y);
+    xor (s,sum1,cin);
+    and (carry1);
+    and (carry2,sum1,cin);
+    or (cout,carry1,carry2);
 endmodule
 
-module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] m);
+module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] product);
+    wire P00, P01, P02, P03, P04, P05, P06, P07,
+         P10, P11, P12, P13, P14, P15, P16, P17,
+         P20, P21, P22, P23, P24, P25, P26, P27,
+         P30, P31, P32, P33, P34, P35, P36, P37,
+         P40, P41, P42, P43, P44, P45, P46, P47,
+         P50, P51, P52, P53, P54, P55, P56, P57,
+         P60, P61, P62, P63, P64, P65, P66, P67,
+         P70, P71, P72, P73, P74, P75, P76, P77;
+
+    and (P00, a[0], b[0]);
+    and (P01, a[0], b[1]);
+    and (P02, a[0], b[2]);
+    and (P03, a[0], b[3]);
+    and (P04, a[0], b[4]);
+    and (P05, a[0], b[5]);
+    and (P06, a[0], b[6]);
+    and (P07, a[0], b[7]);
+
+    and (P10, a[1], b[0]);
+    and (P11, a[1], b[1]);
+    and (P12, a[1], b[2]);
+    and (P13, a[1], b[3]);
+    and (P14, a[1], b[4]);
+    and (P15, a[1], b[5]);
+    and (P16, a[1], b[6]);
+    and (P17, a[1], b[7]);
+
+    and (P20, a[2], b[0]);
+    and (P21, a[2], b[1]);
+    and (P22, a[2], b[2]);
+    and (P23, a[2], b[3]);
+    and (P24, a[2], b[4]);
+    and (P25, a[2], b[5]);
+    and (P26, a[2], b[6]);
+    and (P27, a[2], b[7]);
+
+    and (P30, a[3], b[0]);
+    and (P31, a[3], b[1]);
+
+    and (P40, a[4], b[0]);
+    and (P41, a[4], b[1]);
+
+    and (P50, a[5], b[0]);
+    and (P51, a[5], b[1]);
+
+    and (P60, a[6], b[0]);
+    and (P61, a[6], b[1]);
+
+    and (P70, a[7], b[0]);
+    and (P71, a[7], b[1]);
+   
+    
+    
