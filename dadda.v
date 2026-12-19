@@ -1,9 +1,9 @@
 `timescale 1ns/1ps
 
 module half_adder(input wire x, input wire y, output wire cout, output wire sum);
-    xor(sum,x,y);
-    and(cout,x,y);
-endmodule
+    xor(sum,x,y); //sum = x^y
+    and(cout,x,y); //carry = xy
+endmodule //HA turns 2 bits in a column into 1 bit in the same column and 1 bit in the next left column 
 
 module full_adder(input wire x, input wire y, input wire cin, output wire cout, output wire sum);
     wire sum1,carry1,carry2;
@@ -12,7 +12,7 @@ module full_adder(input wire x, input wire y, input wire cin, output wire cout, 
     and (carry1);
     and (carry2,sum1,cin);
     or (cout,carry1,carry2);
-endmodule
+endmodule //FA turns 3 bits into 1 bit in the same column and one bit in the left next column
 
 module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] product);
     wire P00, P01, P02, P03, P04, P05, P06, P07,
@@ -24,46 +24,74 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
          P60, P61, P62, P63, P64, P65, P66, P67,
          P70, P71, P72, P73, P74, P75, P76, P77;
 
+    //calculate Pij = a[i]b[j]
+    //each partial product belongs to a column determined by sum of i and j
+
+    //Column 0:
     and (P00, a[0], b[0]);
+
+    //Column 1:
+    and (P10, a[1], b[0]);
     and (P01, a[0], b[1]);
+
+    //Column 2:
+    and (P20, a[2], b[0]);
+    and (P11, a[1], b[1]);
     and (P02, a[0], b[2]);
+
+    //Column 3:
+    and (P30, a[3], b[0]);
+    and (P21, a[2], b[1]);
+    and (P12, a[1], b[2]);
     and (P03, a[0], b[3]);
+
+    //Column 4:
+    and (P40, a[4], b[0]);
+    and (P31, a[3], b[1]);
+    and (P22, a[2], b[2]);
+    and (P13, a[1], b[3]);
     and (P04, a[0], b[4]);
+
+    //Column 5:
+
+    and (P23, a[2], b[3]);
+    and (P14, a[1], b[4]);
     and (P05, a[0], b[5]);
+
+    //Column 6:
+
+    and (P24, a[2], b[4]);
+    and (P15, a[1], b[5]);
     and (P06, a[0], b[6]);
+
+    //Column 7:
+    and (P70, a[7], b[0]);
+    and (P61, a[6], b[1]);
+    and (P52, a[5], b[2]);
+    and (P43, a[4], b[3]);
+    and (P34, a[3], b[4]);
+    and (P25, a[2], b[5]);
+    and (P16, a[1], b[6]);
     and (P07, a[0], b[7]);
 
-    and (P10, a[1], b[0]);
-    and (P11, a[1], b[1]);
-    and (P12, a[1], b[2]);
-    and (P13, a[1], b[3]);
-    and (P14, a[1], b[4]);
-    and (P15, a[1], b[5]);
-    and (P16, a[1], b[6]);
+    //Column 8:
     and (P17, a[1], b[7]);
-
-    and (P20, a[2], b[0]);
-    and (P21, a[2], b[1]);
-    and (P22, a[2], b[2]);
-    and (P23, a[2], b[3]);
-    and (P24, a[2], b[4]);
-    and (P25, a[2], b[5]);
     and (P26, a[2], b[6]);
+
     and (P27, a[2], b[7]);
 
-    and (P30, a[3], b[0]);
-    and (P31, a[3], b[1]);
+    
+    
     and (P32, a[3], b[2]);
     and (P33, a[3], b[3]);
-    and (P34, a[3], b[4]);
+
     and (P35, a[3], b[5]);
     and (P36, a[3], b[6]);
     and (P37, a[3], b[7]);
 
-    and (P40, a[4], b[0]);
+    
     and (P41, a[4], b[1]);
     and (P42, a[4], b[2]);
-    and (P43, a[4], b[3]);
     and (P44, a[4], b[4]);
     and (P45, a[4], b[5]);
     and (P46, a[4], b[6]);
@@ -71,7 +99,7 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
 
     and (P50, a[5], b[0]);
     and (P51, a[5], b[1]);
-    and (P52, a[5], b[2]);
+    
     and (P53, a[5], b[3]);
     and (P54, a[5], b[4]);
     and (P55, a[5], b[5]);
@@ -79,7 +107,7 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     and (P57, a[5], b[7]);
 
     and (P60, a[6], b[0]);
-    and (P61, a[6], b[1]);
+    
     and (P62, a[6], b[2]);
     and (P63, a[6], b[3]);
     and (P64, a[6], b[4]);
@@ -87,13 +115,20 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     and (P66, a[6], b[6]);
     and (P67, a[6], b[7]);
 
-    and (P70, a[7], b[0]);
+    
+
+
+
     and (P71, a[7], b[1]);
     and (P72, a[7], b[2]);
     and (P73, a[7], b[3]);
     and (P74, a[7], b[4]);
     and (P75, a[7], b[5]);
+
+
     and (P76, a[7], b[6]);
+
+    //Column 14:
     and (P77, a[7], b[7]);
     
     wire H1S, H1C;
