@@ -17,3 +17,12 @@ localparam [1:0]
     LOAD = 2'd1;
     COMPUTE = 2'd2;
     DONE = 2'd3;
+
+reg[1:0] state, next_state;
+
+//internal registers
+reg[7:0] a_reg, b_reg;
+
+//multiplier output wire
+wire[15:0] multiplier_out;
+
