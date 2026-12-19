@@ -239,7 +239,7 @@ module dadda8x8(input wire [7:0] a, input wire [7:0] b, output wire [15:0] produ
     full_adder f47 (.x(f35s), .y(f34c), .cin(c12), .sum(prod[13]), .cout(c13));
     full_adder f48 (.x(p77), .y(f35c), .cin(c13), .sum(prod[14]), .cout(c14)); 
     
-    assign prod[15] = c14;
+    assign prod[15] = c14; //final leftover carry
 
 endmodule
 
