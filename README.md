@@ -17,6 +17,7 @@ Wraps the Dadda multiplier with input registers, a 24-bit accumulator, and a syn
 
 # Performance & Validation
 The design successfully passed all structural and functional tests. 
+
     • Multiplier Test Cases:
         • Basic Functionality: 0x07 * 0x15
         • Mid-range internal carry: 0x4B * 0x9D
