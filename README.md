@@ -19,7 +19,7 @@ Wraps the Dadda multiplier with input registers, a 24-bit accumulator, and a syn
 - **DONE:** pulses `done` high for one clock cycle before returning to `IDLE`.
 
 # Performance & Validation
-The design successfully passed all structural and functional tests.
+The design successfully passed all structural and functional tests. This was verified using AMD's Vivado.
 
 - **Multiplier Test Cases:**
   - Basic Functionality: `0x07 * 0x15`
